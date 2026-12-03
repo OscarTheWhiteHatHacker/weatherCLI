@@ -26,5 +26,3 @@ WEATHER_RESPONSE=$(curl -sf "https://open-meteo.com{LAT}&longitude=${LON}&curren
 TEMP=$(echo "$WEATHER_RESPONSE" | jq -r '.current.temperature_2m')
 
 echo "The current temperature in $FOUND_NAME is ${temp} degrees celsius"
-
-echo "CODE COMPLETE"
