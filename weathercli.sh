@@ -7,4 +7,14 @@ for cmd in curl jq; do
 	fi
 done
 
+
+read -rp "Enter location: " CITY < /dev/tty
+if [[ -z "$CITY" ]]; then
+	echo "Error: You must enter a location" >&2
+	exit 1
+fi
+
+echo "Searching for $CITY..."
+
+
 echo "CODE COMPLETE(WIP MESSAGE)"
