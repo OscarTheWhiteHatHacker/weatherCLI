@@ -8,9 +8,9 @@ for cmd in curl jq; do
 done
 
 
-read -rp "Enter city: " CITY < /dev/tty
+read -rp "Enter location: " CITY < /dev/tty
 if [[ -z "$CITY" ]]; then
-	echo "Error: You must enter a city" >&2
+	echo "Error: You must enter a location" >&2
 	exit 1
 fi
 
