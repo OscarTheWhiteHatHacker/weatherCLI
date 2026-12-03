@@ -37,7 +37,9 @@ curl -fsSL "https://raw.githubusercontent.com/OscarTheWhiteHatHacker/weatherCLI/
 
 ## Future Plans
 
-In the future I plan eventually expand the program to give a detailed weather report, not just temperature.
+None at the moment
+
+~~In the future I plan eventually expand the program to give a detailed weather report, not just temperature.~~
 
 ## Credits
 
