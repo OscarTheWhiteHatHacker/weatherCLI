@@ -38,3 +38,7 @@ if [[ "$UNIT" == "f" || "$UNIT" == "F" ]]; then
 else
 	echo "The current temperature in $FOUND_NAME is ${TEMP}°C"
 fi
+
+
+echo "Thank you for using WeatherCLI, a project made by OscarTheWhiteHatHacker at github.com/oscarthewhitehathacker"
+echo "Credit to open-meteo for the life weather updates"
