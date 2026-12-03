@@ -8,7 +8,7 @@ I built WeatherCLI to help strengthen my pre-existing knowledge of bash scriptin
 
 ## Requirements
 
-* Operating System: Linux or MacOS or Windows(WSL) (Tested on Ubuntu server)
+* Operating System: Linux (Tested on Ubuntu server)
 * Required Packages: `bash`, `curl`, and `jq` (note: The script will present an error if you are missing these packages)
 * Active Internet Connection
 
