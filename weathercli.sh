@@ -7,6 +7,7 @@ for cmd in curl jq; do
 	fi
 done
 
+
 read -rp "Enter location: " CITY < /dev/tty
 if [[ -z "$CITY" ]]; then
 	echo "Error: You must enter a location" >&2
@@ -28,12 +29,24 @@ fi
 read -rp "Unit (C/F) [default: C]: " UNIT < /dev/tty
 
 WEATHER_RESPONSE=$(curl -sf "https://api.open-meteo.com/v1/forecast?latitude=${LAT}&longitude=${LON}&current=temperature_2m,relative_humidity_2m,wind_speed_10m,weather_code")
-
+COUNTRY=$(echo "$GEO_RESPONSE" | jq -r '.results[0].country // empty')
+ADMIN1=$(echo "$GEO_RESPONSE" | jq -r '.results[0].admin1 // empty')
 TEMP=$(echo "$WEATHER_RESPONSE" | jq -r '.current.temperature_2m')
 HUMIDITY=$(echo "$WEATHER_RESPONSE" | jq -r '.current.relative_humidity_2m')
 WIND_KMH=$(echo "$WEATHER_RESPONSE" | jq -r '.current.wind_speed_10m')
 CODE=$(echo "$WEATHER_RESPONSE" | jq -r '.current.weather_code')
 TEMP_F=$(awk "BEGIN {printf \"%.1f\", ($TEMP * 9 /5) + 32}")
+
+LOCATION_LABEL="$FOUND_NAME"
+
+if [[ -n "$ADMIN1" && "$ADMIN1" != "$FOUND_NAME" ]]; then
+	LOCATION_LABEL="${LOCATION_LABEL}, ${ADMIN1}"
+fi
+
+if [[ -n "$COUNTRY" && "$COUNTRY" != "$FOUND_NAME" ]]; then
+	LOCATION_LABEL="${LOCATION_LABEL}, ${COUNTRY}"
+fi
+
 
 case "$CODE" in
 	0) CONDITION="Clear sky" ;;
@@ -56,7 +69,7 @@ else
 fi
 
 echo "--------Weather CLI--------"
-echo "Weather for: $FOUND_NAME"
+echo "Weather for: $LOCATION_LABEL"
 echo "Condition: $CONDITION"
 echo "Temperature: $TEMP_OUT"
 echo "Humidity: ${HUMIDITY}%"
