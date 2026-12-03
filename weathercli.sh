@@ -26,9 +26,15 @@ if [[ "$LAT" == "null" || -z "$LAT" ]]; then
 	exit 1
 fi
 
+read -rp "Unit (C/F) [default: C]: " UNIT < /dev/tty
+
 WEATHER_RESPONSE=$(curl -sf "https://api.open-meteo.com/v1/forecast?latitude=${LAT}&longitude=${LON}&current=temperature_2m")
 
 TEMP=$(echo "$WEATHER_RESPONSE" | jq -r '.current.temperature_2m')
+TEMP_F=$(awk "BEGIN {printf \"%.1f\", ($TEMP * 9 /5) + 32}")
 
-echo "The current temperature in $FOUND_NAME is ${TEMP} degrees celsius"
-
+if [[ "$UNIT" == "f" || "$UNIT" == "F" ]]; then
+	echo "The current temperature in $FOUND_NAME is ${TEMP_F}°F"
+else
+	echo "The current temperature in $FOUND_NAME is ${TEMP}°C"
+fi
