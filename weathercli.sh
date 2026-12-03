@@ -6,3 +6,5 @@ for cmd in curl jq; do
 		exit 1
 	fi
 done
+
+echo "CODE COMPLETE(WIP MESSAGE)"
