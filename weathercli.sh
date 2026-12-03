@@ -17,6 +17,11 @@ fi
 echo "Searching for $CITY..."
 GEO_RESPONSE=$(curl -sf --get --data-urlencode "name=$CITY" --data-urlencode "count=1" "https://geocoding-api.open-meteo.com/v1/search")
 
+if [[ -z "$GEO_RESPONSE" ]]; then
+	echo "Error: Could not reach API." >&2
+		exit 1
+fi
+
 LAT=$(echo "$GEO_RESPONSE" | jq -r '.results[0].latitude')
 LON=$(echo "$GEO_RESPONSE" | jq -r '.results[0].longitude')
 FOUND_NAME=$(echo "$GEO_RESPONSE" | jq -r '.results[0].name')
@@ -36,6 +41,7 @@ HUMIDITY=$(echo "$WEATHER_RESPONSE" | jq -r '.current.relative_humidity_2m')
 WIND_KMH=$(echo "$WEATHER_RESPONSE" | jq -r '.current.wind_speed_10m')
 CODE=$(echo "$WEATHER_RESPONSE" | jq -r '.current.weather_code')
 TEMP_F=$(awk "BEGIN {printf \"%.1f\", ($TEMP * 9 /5) + 32}")
+WIND_MPH=$(awk "BEGIN {printf \"%.1f\", $WIND_KMH * 0.621371}")
 
 LOCATION_LABEL="$FOUND_NAME"
 
@@ -54,7 +60,7 @@ case "$CODE" in
 	45|48) CONDITION="Foggy" ;;
 	51|53|55) CONDITION="Drizzle" ;;
 	61|63|65) CONDITION="Rain" ;;
-	71|73|72) CONDITION="Snow" ;;
+	71|73|75|77|85|86) CONDITION="Snow" ;;
 	80|81|82) CONDITION="Rain showers" ;;
 	95|96|99) CONDITION="THUNDERSTORM" ;;
 	*) CONDITION="Not In Database, WEATHER_CODE is $CODE" ;;
@@ -62,7 +68,7 @@ esac
 
 if [[ "$UNIT" == "f" || "$UNIT" == "F" ]]; then
 	TEMP_OUT="${TEMP_F}°F"
-	WIND_OUT+"${WIND_MPH} mph"
+	WIND_OUT="${WIND_MPH} mph"
 else
 	TEMP_OUT="${TEMP}°C"
 	WIND_OUT="${WIND_KMH} km/h"
