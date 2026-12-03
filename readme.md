@@ -1,6 +1,6 @@
 # WeatherCLI
 
-WeatherCLI is a bash script i wrote that uses the Open-Meteo api to display the current temperature in any location across the globe.
+WeatherCLI is a bash script i wrote that uses the Open-Meteo api to display the current weather in any location across the globe.
 
 ## Why I made it
 
