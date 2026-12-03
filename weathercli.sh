@@ -7,7 +7,6 @@ for cmd in curl jq; do
 	fi
 done
 
-
 read -rp "Enter location: " CITY < /dev/tty
 if [[ -z "$CITY" ]]; then
 	echo "Error: You must enter a location" >&2
@@ -39,6 +38,3 @@ else
 	echo "The current temperature in $FOUND_NAME is ${TEMP}°C"
 fi
 
-
-echo "Thank you for using WeatherCLI, a project made by OscarTheWhiteHatHacker at github.com/oscarthewhitehathacker"
-echo "Credit to open-meteo for the life weather updates"
