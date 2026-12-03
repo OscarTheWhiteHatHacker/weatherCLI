@@ -27,14 +27,38 @@ fi
 
 read -rp "Unit (C/F) [default: C]: " UNIT < /dev/tty
 
-WEATHER_RESPONSE=$(curl -sf "https://api.open-meteo.com/v1/forecast?latitude=${LAT}&longitude=${LON}&current=temperature_2m")
+WEATHER_RESPONSE=$(curl -sf "https://api.open-meteo.com/v1/forecast?latitude=${LAT}&longitude=${LON}&current=temperature_2m,relative_humidity_2m,wind_speed_10m,weather_code")
 
 TEMP=$(echo "$WEATHER_RESPONSE" | jq -r '.current.temperature_2m')
+HUMIDITY=$(echo "$WEATHER_RESPONSE" | jq -r '.current.relative_humidity_2m')
+WIND_KMH=$(echo "$WEATHER_RESPONSE" | jq -r '.current.wind_speed_10m')
+CODE=$(echo "$WEATHER_RESPONSE" | jq -r '.current.weather_code')
 TEMP_F=$(awk "BEGIN {printf \"%.1f\", ($TEMP * 9 /5) + 32}")
 
+case "$CODE" in
+	0) CONDITION="Clear sky" ;;
+	1|2|3) CONDITION="Partly cloudy" ;;
+	45|48) CONDITION="Foggy" ;;
+	51|53|55) CONDITION="Drizzle" ;;
+	61|63|65) CONDITION="Rain" ;;
+	71|73|72) CONDITION="Snow" ;;
+	80|81|82) CONDITION="Rain showers" ;;
+	95|96|99) CONDITION="THUNDERSTORM" ;;
+	*) CONDITION="Not In Database, WEATHER_CODE is $CODE" ;;
+esac
+
 if [[ "$UNIT" == "f" || "$UNIT" == "F" ]]; then
-	echo "The current temperature in $FOUND_NAME is ${TEMP_F}°F"
+	TEMP_OUT="${TEMP_F}°F"
+	WIND_OUT+"${WIND_MPH} mph"
 else
-	echo "The current temperature in $FOUND_NAME is ${TEMP}°C"
+	TEMP_OUT="${TEMP}°C"
+	WIND_OUT="${WIND_KMH} km/h"
 fi
 
+echo "--------Weather CLI--------"
+echo "Weather for: $FOUND_NAME"
+echo "Condition: $CONDITION"
+echo "Temperature: $TEMP_OUT"
+echo "Humidity: ${HUMIDITY}%"
+echo "Wind Speed: $WIND_OUT"
+echo "---------------------------"
