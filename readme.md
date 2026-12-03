@@ -43,7 +43,7 @@ None at the moment
 
 ## Credits
 
-OscarTheWhiteHatHacker -Dev
-Weather data provided by [Open-Meteo](https://open-meteo.com) under the CC BY 4.0 licence.
+* OscarTheWhiteHatHacker -Dev
+* Weather data provided by [Open-Meteo](https://open-meteo.com) under the CC BY 4.0 licence.
 
 
