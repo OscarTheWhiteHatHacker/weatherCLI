@@ -21,11 +21,14 @@ LAT=$(echo "$GEO_RESPONSE" | jq -r '.results[0].latitude')
 LON=$(echo "$GEO_RESPONSE" | jq -r '.results[0].longitude')
 FOUND_NAME=$(echo "$GEO_RESPONSE" | jq -r '.results[0].name')
 
+if [[ "$LAT" == "null" || -z "$LAT" ]]; then
+	echo "Error: Could not find ''$CITY'." >&2
+	exit 1
+fi
+
 WEATHER_RESPONSE=$(curl -sf "https://api.open-meteo.com/v1/forecast?latitude=${LAT}&longitude=${LON}&current=temperature_2m")
 
 TEMP=$(echo "$WEATHER_RESPONSE" | jq -r '.current.temperature_2m')
 
 echo "The current temperature in $FOUND_NAME is ${TEMP} degrees celsius"
-
-# Who new bash could be so difficult...
 
